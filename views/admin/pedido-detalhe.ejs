@@ -1,0 +1,71 @@
+<%- include('layout-top') %>
+
+<div class="admin-page-header">
+  <h1>🧾 Pedido #<%= pedido.id %></h1>
+  <a href="/admin/pedidos" class="btn btn-outline">← Voltar</a>
+</div>
+
+<div class="order-detail-grid">
+  <div class="order-info-card">
+    <h3>Informações do Cliente</h3>
+    <p><strong>Nome:</strong> <%= pedido.cliente_nome %></p>
+    <p><strong>Telefone:</strong> <%= pedido.cliente_telefone %></p>
+    <p><strong>Endereço:</strong> <%= pedido.cliente_endereco %></p>
+    <% if (pedido.observacoes) { %>
+      <p><strong>Obs:</strong> <%= pedido.observacoes %></p>
+    <% } %>
+  </div>
+
+  <div class="order-info-card">
+    <h3>Status do Pedido</h3>
+    <p><strong>Status:</strong> <span class="status-badge status-<%= pedido.status %>"><%= pedido.status %></span></p>
+    <p><strong>Pagamento:</strong> <span class="status-badge status-<%= pedido.pagamento_status %>"><%= pedido.pagamento_status %></span></p>
+    <p><strong>Método:</strong> <%= pedido.metodo_pagamento %></p>
+    <p><strong>Data:</strong> <%= new Date(pedido.criado_em).toLocaleString('pt-BR') %></p>
+
+    <form method="POST" action="/admin/pedidos/<%= pedido.id %>/status" class="form-inline" style="margin-top:16px;">
+      <select name="status">
+        <option value="pendente" <%= pedido.status === 'pendente' ? 'selected' : '' %>>Pendente</option>
+        <option value="confirmado" <%= pedido.status === 'confirmado' ? 'selected' : '' %>>Confirmado</option>
+        <option value="preparando" <%= pedido.status === 'preparando' ? 'selected' : '' %>>Preparando</option>
+        <option value="saiu_entrega" <%= pedido.status === 'saiu_entrega' ? 'selected' : '' %>>Saiu para Entrega</option>
+        <option value="entregue" <%= pedido.status === 'entregue' ? 'selected' : '' %>>Entregue</option>
+        <option value="cancelado" <%= pedido.status === 'cancelado' ? 'selected' : '' %>>Cancelado</option>
+      </select>
+      <button type="submit" class="btn btn-primary">Atualizar</button>
+    </form>
+  </div>
+</div>
+
+<div class="admin-section">
+  <h3>Itens do Pedido</h3>
+  <div class="table-responsive">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Produto</th>
+          <th>Qtd</th>
+          <th>Preço Un.</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% itens.forEach(i => { %>
+          <tr>
+            <td><%= i.produto_nome %></td>
+            <td><%= i.quantidade %></td>
+            <td>R$ <%= formatPrice(i.preco_unitario) %></td>
+            <td>R$ <%= formatPrice(i.subtotal) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+      <tfoot>
+        <tr><td colspan="3" class="text-right">Subtotal</td><td>R$ <%= formatPrice(pedido.subtotal) %></td></tr>
+        <tr><td colspan="3" class="text-right">Entrega</td><td>R$ <%= formatPrice(pedido.taxa_entrega) %></td></tr>
+        <tr class="total-row"><td colspan="3" class="text-right"><strong>Total</strong></td><td><strong>R$ <%= formatPrice(pedido.total) %></strong></td></tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
+
+<%- include('layout-bottom') %>

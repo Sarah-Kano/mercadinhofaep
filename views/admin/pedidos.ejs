@@ -1,0 +1,42 @@
+<%- include('layout-top') %>
+
+<div class="admin-page-header">
+  <h1>🧾 Pedidos</h1>
+</div>
+
+<% if (pedidos.length === 0) { %>
+  <div class="empty-text">Nenhum pedido recebido ainda.</div>
+<% } else { %>
+  <div class="table-responsive">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Cliente</th>
+          <th>Telefone</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Pagamento</th>
+          <th>Data</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% pedidos.forEach(p => { %>
+          <tr>
+            <td><strong>#<%= p.id %></strong></td>
+            <td><%= p.cliente_nome %></td>
+            <td><%= p.cliente_telefone %></td>
+            <td>R$ <%= formatPrice(p.total) %></td>
+            <td><span class="status-badge status-<%= p.status %>"><%= p.status %></span></td>
+            <td><span class="status-badge status-<%= p.pagamento_status %>"><%= p.pagamento_status %></span></td>
+            <td><%= new Date(p.criado_em).toLocaleDateString('pt-BR') %></td>
+            <td><a href="/admin/pedidos/<%= p.id %>" class="btn btn-sm">Ver</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('layout-bottom') %>

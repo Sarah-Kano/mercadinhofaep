@@ -1,0 +1,77 @@
+<%- include('layout-top') %>
+
+<div class="admin-page-header">
+  <h1><%= produto ? '✏️ Editar Produto' : '➕ Novo Produto' %></h1>
+  <a href="/admin/produtos" class="btn btn-outline">← Voltar</a>
+</div>
+
+<div class="admin-form-container">
+  <form method="POST" action="/admin/produtos/<%= produto ? produto.id + '/editar' : 'novo' %>" enctype="multipart/form-data">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Nome do Produto *</label>
+        <input type="text" name="nome" required value="<%= produto ? produto.nome : '' %>" placeholder="Ex: Banana Prata">
+      </div>
+      <div class="form-group">
+        <label>Categoria *</label>
+        <select name="categoria_id" required>
+          <option value="">Selecione...</option>
+          <% categorias.forEach(c => { %>
+            <option value="<%= c.id %>" <%= produto && produto.categoria_id === c.id ? 'selected' : '' %>><%= c.icone %> <%= c.nome %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Preço (R$) *</label>
+        <input type="number" name="preco" step="0.01" required value="<%= produto ? produto.preco : '' %>" placeholder="0,00">
+      </div>
+      <div class="form-group">
+        <label>Preço Promocional (R$)</label>
+        <input type="number" name="preco_promocional" step="0.01" value="<%= produto && produto.preco_promocional ? produto.preco_promocional : '' %>" placeholder="Deixe vazio se não tiver">
+      </div>
+      <div class="form-group">
+        <label>Estoque</label>
+        <input type="number" name="estoque" value="<%= produto ? produto.estoque : 0 %>">
+      </div>
+      <div class="form-group">
+        <label>Unidade</label>
+        <select name="unidade">
+          <option value="un" <%= produto && produto.unidade === 'un' ? 'selected' : '' %>>Unidade (un)</option>
+          <option value="kg" <%= produto && produto.unidade === 'kg' ? 'selected' : '' %>>Quilograma (kg)</option>
+          <option value="L" <%= produto && produto.unidade === 'L' ? 'selected' : '' %>>Litro (L)</option>
+          <option value="pct" <%= produto && produto.unidade === 'pct' ? 'selected' : '' %>>Pacote (pct)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Descrição</label>
+      <textarea name="descricao" rows="3" placeholder="Descrição do produto"><%= produto ? produto.descricao || '' : '' %></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Imagem do Produto</label>
+      <input type="file" name="imagem" accept="image/*" class="file-input">
+      <% if (produto && produto.imagem) { %>
+        <div class="current-image">
+          <img src="<%= produto.imagem %>" alt="Imagem atual" style="max-width:150px;margin-top:8px;border-radius:8px;">
+          <p class="text-muted">Imagem atual. Envie uma nova para substituir.</p>
+        </div>
+      <% } %>
+    </div>
+
+    <div class="form-group">
+      <label class="checkbox-label">
+        <input type="checkbox" name="destaque" value="1" <%= produto && produto.destaque ? 'checked' : '' %>>
+        Produto em destaque
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-lg"><%= produto ? 'Salvar Alterações' : 'Criar Produto' %></button>
+      <a href="/admin/produtos" class="btn btn-outline btn-lg">Cancelar</a>
+    </div>
+  </form>
+</div>
+
+<%- include('layout-bottom') %>

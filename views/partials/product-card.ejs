@@ -1,0 +1,28 @@
+<div class="product-card" data-id="<%= p.id %>">
+  <a href="/produto/<%= p.id %>" class="product-card-img">
+    <% if (p.imagem) { %>
+      <img src="<%= p.imagem %>" alt="<%= p.nome %>" loading="lazy">
+    <% } else { %>
+      <div class="product-placeholder">📷</div>
+    <% } %>
+    <% if (p.preco_promocional) { %>
+      <span class="product-badge-promo">OFERTA</span>
+    <% } %>
+  </a>
+  <div class="product-card-body">
+    <span class="product-category"><%= p.categoria_nome || '' %></span>
+    <a href="/produto/<%= p.id %>" class="product-name"><%= p.nome %></a>
+    <div class="product-price-row">
+      <% if (p.preco_promocional) { %>
+        <span class="product-price-old">R$ <%= formatPrice(p.preco) %></span>
+        <span class="product-price">R$ <%= formatPrice(p.preco_promocional) %></span>
+      <% } else { %>
+        <span class="product-price">R$ <%= formatPrice(p.preco) %></span>
+      <% } %>
+      <span class="product-unit">/<%= p.unidade %></span>
+    </div>
+    <button class="btn btn-primary btn-sm btn-add-cart" onclick="addToCart(<%= p.id %>, '<%= p.nome.replace(/'/g, "\\'") %>', <%= p.preco_promocional || p.preco %>, '<%= p.imagem || '' %>', '<%= p.unidade %>')">
+      <span>+</span> Adicionar
+    </button>
+  </div>
+</div>

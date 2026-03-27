@@ -1,0 +1,91 @@
+<%- include('layout-top') %>
+
+<div class="admin-page-header">
+  <h1>🏷️ Categorias</h1>
+</div>
+
+<!-- Add new category -->
+<div class="admin-form-container" style="margin-bottom:24px;">
+  <h3>Adicionar Categoria</h3>
+  <form method="POST" action="/admin/categorias" class="form-inline">
+    <input type="text" name="nome" required placeholder="Nome da categoria">
+    <input type="text" name="icone" placeholder="Emoji (ex: 🍎)" style="width:80px;">
+    <input type="number" name="ordem" placeholder="Ordem" style="width:80px;" value="0">
+    <button type="submit" class="btn btn-primary">Adicionar</button>
+  </form>
+</div>
+
+<div class="table-responsive">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Ícone</th>
+        <th>Nome</th>
+        <th>Ordem</th>
+        <th>Produtos</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% categorias.forEach(c => { %>
+        <tr class="<%= c.ativo ? '' : 'row-inactive' %>">
+          <td style="font-size:1.5rem;"><%= c.icone %></td>
+          <td><strong><%= c.nome %></strong></td>
+          <td><%= c.ordem %></td>
+          <td><%= c.total_produtos %></td>
+          <td><span class="status-badge status-<%= c.ativo ? 'ativo' : 'inativo' %>"><%= c.ativo ? 'Ativa' : 'Inativa' %></span></td>
+          <td class="actions-cell">
+            <button class="btn btn-sm" onclick="editCat(<%= c.id %>, '<%= c.nome %>', '<%= c.icone %>', <%= c.ordem %>, <%= c.ativo %>)">✏️</button>
+            <form method="POST" action="/admin/categorias/<%= c.id %>/excluir" style="display:inline;" onsubmit="return confirm('Desativar?')">
+              <button type="submit" class="btn btn-sm btn-danger">🗑️</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal-overlay" id="editModal" style="display:none;">
+  <div class="modal-card">
+    <h3>Editar Categoria</h3>
+    <form id="editCatForm" method="POST">
+      <div class="form-group">
+        <label>Nome</label>
+        <input type="text" name="nome" id="editNome" required>
+      </div>
+      <div class="form-group">
+        <label>Ícone</label>
+        <input type="text" name="icone" id="editIcone">
+      </div>
+      <div class="form-group">
+        <label>Ordem</label>
+        <input type="number" name="ordem" id="editOrdem">
+      </div>
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" name="ativo" value="1" id="editAtivo"> Ativa
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <button type="button" class="btn btn-outline" onclick="document.getElementById('editModal').style.display='none'">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function editCat(id, nome, icone, ordem, ativo) {
+  document.getElementById('editCatForm').action = '/admin/categorias/' + id + '/editar';
+  document.getElementById('editNome').value = nome;
+  document.getElementById('editIcone').value = icone;
+  document.getElementById('editOrdem').value = ordem;
+  document.getElementById('editAtivo').checked = ativo === 1;
+  document.getElementById('editModal').style.display = 'flex';
+}
+</script>
+
+<%- include('layout-bottom') %>

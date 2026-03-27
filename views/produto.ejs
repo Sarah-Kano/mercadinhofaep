@@ -1,0 +1,89 @@
+<% const categorias = []; %>
+<%- include('partials/header', { pageTitle: produto.nome }) %>
+
+<div class="container">
+  <div class="breadcrumb">
+    <a href="/">Início</a> &rsaquo;
+    <a href="/categoria/<%= produto.categoria_id %>"><%= produto.categoria_nome %></a> &rsaquo;
+    <span><%= produto.nome %></span>
+  </div>
+
+  <div class="product-detail">
+    <div class="product-detail-img">
+      <% if (produto.imagem) { %>
+        <img src="<%= produto.imagem %>" alt="<%= produto.nome %>">
+      <% } else { %>
+        <div class="product-placeholder-lg">📷</div>
+      <% } %>
+      <% if (produto.preco_promocional) { %>
+        <span class="product-badge-promo">OFERTA</span>
+      <% } %>
+    </div>
+    <div class="product-detail-info">
+      <span class="product-category"><%= produto.categoria_nome %></span>
+      <h1><%= produto.nome %></h1>
+      <% if (produto.descricao) { %>
+        <p class="product-desc"><%= produto.descricao %></p>
+      <% } %>
+
+      <div class="product-detail-price">
+        <% if (produto.preco_promocional) { %>
+          <span class="product-price-old-lg">R$ <%= formatPrice(produto.preco) %></span>
+          <span class="product-price-lg">R$ <%= formatPrice(produto.preco_promocional) %></span>
+          <span class="discount-badge">-<%= Math.round((1 - produto.preco_promocional / produto.preco) * 100) %>%</span>
+        <% } else { %>
+          <span class="product-price-lg">R$ <%= formatPrice(produto.preco) %></span>
+        <% } %>
+        <span class="product-unit-lg">/<%= produto.unidade %></span>
+      </div>
+
+      <div class="product-stock">
+        <% if (produto.estoque > 0) { %>
+          <span class="stock-available">✓ Em estoque (<%= produto.estoque %> disponíveis)</span>
+        <% } else { %>
+          <span class="stock-unavailable">✗ Fora de estoque</span>
+        <% } %>
+      </div>
+
+      <div class="product-detail-actions">
+        <div class="qty-selector">
+          <button onclick="changeQty(-1)" class="qty-btn">−</button>
+          <input type="number" id="productQty" value="1" min="1" max="<%= produto.estoque %>">
+          <button onclick="changeQty(1)" class="qty-btn">+</button>
+        </div>
+        <button class="btn btn-primary btn-lg btn-add-cart-detail"
+          onclick="addToCart(<%= produto.id %>, '<%= produto.nome.replace(/'/g, "\\'") %>', <%= produto.preco_promocional || produto.preco %>, '<%= produto.imagem || '' %>', '<%= produto.unidade %>', getQty())"
+          <%= produto.estoque <= 0 ? 'disabled' : '' %>>
+          🛒 Adicionar ao Carrinho
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <% if (relacionados.length > 0) { %>
+    <section class="section">
+      <h2 class="section-title">Produtos Relacionados</h2>
+      <div class="products-grid">
+        <% relacionados.forEach(p => { %>
+          <% p.categoria_nome = produto.categoria_nome; %>
+          <%- include('partials/product-card', { p }) %>
+        <% }) %>
+      </div>
+    </section>
+  <% } %>
+</div>
+
+<script>
+function changeQty(delta) {
+  const input = document.getElementById('productQty');
+  let val = parseInt(input.value) + delta;
+  if (val < 1) val = 1;
+  if (val > parseInt(input.max)) val = parseInt(input.max);
+  input.value = val;
+}
+function getQty() {
+  return parseInt(document.getElementById('productQty').value) || 1;
+}
+</script>
+
+<%- include('partials/footer') %>

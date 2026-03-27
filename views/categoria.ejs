@@ -1,0 +1,27 @@
+<%- include('partials/header', { pageTitle: categoria.nome }) %>
+
+<div class="container">
+  <div class="breadcrumb">
+    <a href="/">Início</a> &rsaquo; <span><%= categoria.icone %> <%= categoria.nome %></span>
+  </div>
+
+  <div class="page-header">
+    <h1><%= categoria.icone %> <%= categoria.nome %></h1>
+    <span class="product-count"><%= produtos.length %> produto<%= produtos.length !== 1 ? 's' : '' %></span>
+  </div>
+
+  <% if (produtos.length === 0) { %>
+    <div class="empty-state">
+      <p>Nenhum produto nesta categoria ainda.</p>
+    </div>
+  <% } else { %>
+    <div class="products-grid">
+      <% produtos.forEach(p => { %>
+        <% p.categoria_nome = categoria.nome; %>
+        <%- include('partials/product-card', { p }) %>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

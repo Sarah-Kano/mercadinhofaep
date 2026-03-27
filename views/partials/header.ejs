@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' | ' : '' %><%= storeName %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+
+  <!-- Mobile Sidebar -->
+  <nav class="mobile-sidebar" id="mobileSidebar">
+    <div class="mobile-sidebar-header">
+      <span class="logo-icon">🛒</span>
+      <span><%= storeName %></span>
+      <button class="mobile-close" onclick="closeMobileMenu()">&times;</button>
+    </div>
+    <div class="mobile-sidebar-body">
+      <a href="/" class="mobile-nav-link">Início</a>
+      <div class="mobile-nav-divider">Categorias</div>
+      <% if (typeof categorias !== 'undefined') { %>
+        <% categorias.forEach(c => { %>
+          <a href="/categoria/<%= c.id %>" class="mobile-nav-link"><%= c.icone %> <%= c.nome %></a>
+        <% }) %>
+      <% } %>
+      <div class="mobile-nav-divider">Outros</div>
+      <a href="/carrinho" class="mobile-nav-link">🛒 Carrinho</a>
+      <% if (isAdmin) { %>
+        <a href="/admin" class="mobile-nav-link">⚙️ Painel Admin</a>
+      <% } %>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <button class="hamburger" onclick="openMobileMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="/" class="logo">
+        <span class="logo-icon">🛒</span>
+        <span class="logo-text"><%= storeName %></span>
+      </a>
+      <form class="search-bar" action="/busca" method="GET">
+        <input type="text" name="q" placeholder="Buscar produtos..." value="<%= typeof q !== 'undefined' ? q : '' %>" autocomplete="off">
+        <button type="submit">🔍</button>
+      </form>
+      <div class="header-actions">
+        <a href="/carrinho" class="cart-btn" id="cartBtn">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+      </div>
+    </div>
+    <!-- Category bar -->
+    <nav class="category-bar">
+      <div class="container category-bar-inner">
+        <% if (typeof categorias !== 'undefined') { %>
+          <% categorias.forEach(c => { %>
+            <a href="/categoria/<%= c.id %>" class="category-chip<%= typeof categoria !== 'undefined' && categoria && categoria.id === c.id ? ' active' : '' %>">
+              <span class="chip-icon"><%= c.icone %></span>
+              <span><%= c.nome %></span>
+            </a>
+          <% }) %>
+        <% } %>
+      </div>
+    </nav>
+  </header>
+  <main class="main">

@@ -1,0 +1,52 @@
+<%- include('layout-top') %>
+
+<div class="admin-page-header">
+  <h1>📦 Produtos</h1>
+  <a href="/admin/produtos/novo" class="btn btn-primary">+ Novo Produto</a>
+</div>
+
+<div class="table-responsive">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>Img</th>
+        <th>Nome</th>
+        <th>Categoria</th>
+        <th>Preço</th>
+        <th>Promo</th>
+        <th>Estoque</th>
+        <th>Destaque</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% produtos.forEach(p => { %>
+        <tr class="<%= p.ativo ? '' : 'row-inactive' %>">
+          <td>
+            <% if (p.imagem) { %>
+              <img src="<%= p.imagem %>" class="table-thumb" alt="">
+            <% } else { %>
+              <div class="table-thumb-placeholder">📷</div>
+            <% } %>
+          </td>
+          <td><strong><%= p.nome %></strong></td>
+          <td><%= p.categoria_nome %></td>
+          <td>R$ <%= formatPrice(p.preco) %></td>
+          <td><%= p.preco_promocional ? 'R$ ' + formatPrice(p.preco_promocional) : '—' %></td>
+          <td><span class="<%= p.estoque <= 5 ? 'text-danger' : '' %>"><%= p.estoque %></span></td>
+          <td><%= p.destaque ? '⭐' : '' %></td>
+          <td><span class="status-badge status-<%= p.ativo ? 'ativo' : 'inativo' %>"><%= p.ativo ? 'Ativo' : 'Inativo' %></span></td>
+          <td class="actions-cell">
+            <a href="/admin/produtos/<%= p.id %>/editar" class="btn btn-sm">✏️ Editar</a>
+            <form method="POST" action="/admin/produtos/<%= p.id %>/excluir" style="display:inline;" onsubmit="return confirm('Desativar este produto?')">
+              <button type="submit" class="btn btn-sm btn-danger">🗑️</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('layout-bottom') %>

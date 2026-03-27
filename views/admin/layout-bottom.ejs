@@ -1,0 +1,13 @@
+      </div>
+    </div>
+  </div>
+  <script>
+    // Close sidebar on mobile when clicking a link
+    document.querySelectorAll('.admin-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('adminSidebar').classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<%- include('partials/header', { pageTitle: 'Carrinho' }) %>
+
+<div class="container">
+  <div class="breadcrumb">
+    <a href="/">Início</a> &rsaquo; <span>Carrinho</span>
+  </div>
+
+  <h1 class="page-title">🛒 Meu Carrinho</h1>
+
+  <div id="cartEmpty" class="empty-state" style="display:none;">
+    <div style="font-size:4rem;margin-bottom:16px;">🛒</div>
+    <p>Seu carrinho está vazio</p>
+    <a href="/" class="btn btn-primary" style="margin-top:16px;">Continuar Comprando</a>
+  </div>
+
+  <div id="cartContent" style="display:none;">
+    <div class="cart-layout">
+      <div class="cart-items" id="cartItems">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="cart-summary">
+        <h3>Resumo do Pedido</h3>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">R$ 0,00</span>
+        </div>
+        <div class="summary-row">
+          <span>Taxa de entrega</span>
+          <span id="cartDelivery">R$ <%= formatPrice(deliveryFee) %></span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Total</span>
+          <span id="cartTotal">R$ 0,00</span>
+        </div>
+        <div class="summary-min-order">
+          Pedido mínimo: R$ <%= formatPrice(minOrder) %>
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" id="btnCheckout" onclick="goToCheckout()">
+          Finalizar Pedido
+        </button>
+        <a href="/" class="btn btn-outline btn-block" style="margin-top:8px;">Continuar Comprando</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DELIVERY_FEE = <%= deliveryFee %>;
+const MIN_ORDER = <%= minOrder %>;
+</script>
+
+<%- include('partials/footer') %>

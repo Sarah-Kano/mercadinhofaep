@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | <%= storeName %></title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-login-page">
+  <div class="admin-login-container">
+    <div class="admin-login-card">
+      <div class="admin-login-header">
+        <span style="font-size:2.5rem;">🛒</span>
+        <h1><%= storeName %></h1>
+        <p>Painel Administrativo</p>
+      </div>
+      <% if (error) { %>
+        <div class="alert alert-error"><%= error %></div>
+      <% } %>
+      <form method="POST" action="/admin/login">
+        <div class="form-group">
+          <label>Usuário</label>
+          <input type="text" name="usuario" required autofocus placeholder="admin">
+        </div>
+        <div class="form-group">
+          <label>Senha</label>
+          <input type="password" name="senha" required placeholder="••••••">
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Entrar</button>
+      </form>
+      <a href="/" class="admin-login-back">← Voltar ao site</a>
+    </div>
+  </div>
+</body>
+</html>

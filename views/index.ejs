@@ -1,0 +1,89 @@
+<%- include('partials/header', { pageTitle: 'Início' }) %>
+
+<!-- Hero Banner -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>Seu mercado favorito<br>agora é <span class="text-primary">online</span></h1>
+      <p>Produtos frescos, preços baixos e entrega rápida na sua porta.</p>
+      <div class="hero-actions">
+        <a href="#destaques" class="btn btn-primary btn-lg">Ver Ofertas</a>
+        <a href="/categoria/1" class="btn btn-outline btn-lg">Explorar</a>
+      </div>
+      <div class="hero-badges">
+        <div class="hero-badge">🚚 Entrega Rápida</div>
+        <div class="hero-badge">💰 Melhores Preços</div>
+        <div class="hero-badge">🥬 Sempre Fresco</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Categorias</h2>
+    <div class="categories-grid">
+      <% categorias.forEach(c => { %>
+        <a href="/categoria/<%= c.id %>" class="category-card">
+          <span class="category-card-icon"><%= c.icone %></span>
+          <span class="category-card-name"><%= c.nome %></span>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Promotions -->
+<% if (promocoes.length > 0) { %>
+<section class="section section-promo">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">🔥 Ofertas do Dia</h2>
+      <span class="promo-badge">Economize</span>
+    </div>
+    <div class="products-grid">
+      <% promocoes.forEach(p => { %>
+        <%- include('partials/product-card', { p }) %>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<!-- Featured Products -->
+<section class="section" id="destaques">
+  <div class="container">
+    <h2 class="section-title">⭐ Destaques</h2>
+    <div class="products-grid">
+      <% destaques.forEach(p => { %>
+        <%- include('partials/product-card', { p }) %>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Delivery Info -->
+<section class="section section-info">
+  <div class="container">
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon">🛒</div>
+        <h3>Escolha seus produtos</h3>
+        <p>Navegue pelo catálogo e adicione ao carrinho</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">💳</div>
+        <h3>Pague online</h3>
+        <p>Pagamento seguro via PIX com Abacate Pay</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🚚</div>
+        <h3>Receba em casa</h3>
+        <p>Entrega rápida no conforto do seu lar</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

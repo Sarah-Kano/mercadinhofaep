@@ -1,0 +1,75 @@
+<%- include('layout-top') %>
+
+<div class="admin-page-header">
+  <h1>📊 Dashboard</h1>
+  <p>Visão geral do mercadinho</p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon">📦</div>
+    <div class="stat-info">
+      <span class="stat-value"><%= totalProdutos %></span>
+      <span class="stat-label">Produtos Ativos</span>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">🧾</div>
+    <div class="stat-info">
+      <span class="stat-value"><%= totalPedidos %></span>
+      <span class="stat-label">Total de Pedidos</span>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">📅</div>
+    <div class="stat-info">
+      <span class="stat-value"><%= pedidosHoje %></span>
+      <span class="stat-label">Pedidos Hoje</span>
+    </div>
+  </div>
+  <div class="stat-card stat-card-highlight">
+    <div class="stat-icon">💰</div>
+    <div class="stat-info">
+      <span class="stat-value">R$ <%= formatPrice(faturamento) %></span>
+      <span class="stat-label">Faturamento</span>
+    </div>
+  </div>
+</div>
+
+<div class="admin-section">
+  <h2>Últimos Pedidos</h2>
+  <% if (ultimosPedidos.length === 0) { %>
+    <p class="empty-text">Nenhum pedido ainda.</p>
+  <% } else { %>
+    <div class="table-responsive">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Cliente</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Pagamento</th>
+            <th>Data</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% ultimosPedidos.forEach(p => { %>
+            <tr>
+              <td><strong>#<%= p.id %></strong></td>
+              <td><%= p.cliente_nome %></td>
+              <td>R$ <%= formatPrice(p.total) %></td>
+              <td><span class="status-badge status-<%= p.status %>"><%= p.status %></span></td>
+              <td><span class="status-badge status-<%= p.pagamento_status %>"><%= p.pagamento_status %></span></td>
+              <td><%= new Date(p.criado_em).toLocaleDateString('pt-BR') %></td>
+              <td><a href="/admin/pedidos/<%= p.id %>" class="btn btn-sm">Ver</a></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>
+
+<%- include('layout-bottom') %>
